@@ -1,0 +1,10 @@
+.env
+credentials.json
+*.json.key
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+team.log
+data/
+chroma_db/
