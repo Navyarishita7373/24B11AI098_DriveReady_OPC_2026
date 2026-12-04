@@ -1,0 +1,5 @@
+case_id,message,expected_tasks
+1,What time do you open and where are you located?,faq
+2,Show me the menu and the price of chocolate cake,menu
+3,I am Ravi. Please request a table for 4 people on 24 December at 7 PM,booking
+4,Tell me your opening hours and request a table for 2 tomorrow at 6 PM,faq;booking
