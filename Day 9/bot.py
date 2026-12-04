@@ -137,7 +137,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
                 reply + "\n\nYour table request has been sent to the restaurant for staff review. "
                 "It is not confirmed yet."
             )
-            send_owner_email(
+            await asyncio.to_thread(
+                send_owner_email,
                 "New restaurant table request",
                 make_booking_message(booking),
             )
@@ -154,10 +155,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
 async def handle_approval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
-    await query.answer()
     if not is_owner(query.from_user.id):
         await query.answer("Only the configured restaurant owner can use these buttons.", show_alert=True)
         return
+    await query.answer()
 
     try:
         action, request_id = query.data.split("|", 1)
@@ -217,7 +218,7 @@ def main() -> None:
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("myid", myid))
-    app.add_handler(CallbackQueryHandler(handle_approval, pattern=r"^(approve|decline)\\|"))
+    app.add_handler(CallbackQueryHandler(handle_approval, pattern=r"^(approve|decline)\|"))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     app.add_error_handler(error_handler)
     log.info("Restaurant Telegram bot started")
